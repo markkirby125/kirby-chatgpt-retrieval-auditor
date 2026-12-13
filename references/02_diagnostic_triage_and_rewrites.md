@@ -18,9 +18,9 @@ For full `/trust` and `/facts` SSOT page generation or 1-Hour SEO updates, hand 
 When a page already ranks in Google/Bing or receives search impressions yet is missing from ChatGPT citations, trace failures strictly in this dependency order:
 
 ```text
-1. Crawl & WAF Access (Lever 4)
-   |- robots.txt blocks OAI-SearchBot OR WAF/Cloudflare challenges ChatGPT-User?
-   |  -> ROOT CAUSE: Access/WAF Block (Fix robots.txt + CDN/WAF allowlist; allow ~24h propagation)
+1. Crawl, Bingbot & WAF Access (Lever 4)
+   |- robots.txt blocks OAI-SearchBot or Bingbot, WAF challenges ChatGPT-User, OR clean param-stripped Bing IndexNow never pinged?
+   |  -> ROOT CAUSE: Access/WAF/Discovery Block (Allow OAI-SearchBot + GPTBot + Bingbot; fix WAF allowlist; ping param-stripped Bing IndexNow for ~6.81d median ChatGPT pickup)
    v
 2. HTTP, Directives & SSR Raw HTML (Lever 4)
    |- Non-200 status, noindex, nosnippet/max-snippet:0, OR key copy/tables missing from raw curl HTML?
@@ -34,9 +34,9 @@ When a page already ranks in Google/Bing or receives search impressions yet is m
    |- Core answer buried past word 200, chunks >220w, ambiguous "It/This" openers, or image/div tables?
    |  -> ROOT CAUSE: Extraction Dilution (Rewrite top-200w capsule + 60-90w atomic cores + <table>)
    v
-5. Freshness & Secondary Verification (Levers 1 & 5)
-   |- Stale/mismatched Date-Triad on commercial pages OR missing pricing/third-party verification?
-   |  -> ROOT CAUSE: Confidence/Recency Deficit (Substantive content update + Date-Triad sync + plain-HTML proof)
+5. Freshness, Registry Reconciliation & Trust Fan-Out (Levers 1 & 5)
+   |- Stale/mismatched Date-Triad, Companies House tenure/warranty mismatch, >=3x operational-failure reviews, OR dirty 3-5x trust fan-out?
+   |  -> ROOT CAUSE: Confidence/Recency Deficit (Substantive update + Date-Triad sync + registry/warranty reconciliation + clean 3-5x trust fan-out audit)
 ```
 
 ---
@@ -49,8 +49,11 @@ Use these non-destructive commands when shell/network access is available. Run n
 curl -sSL -D - -o /dev/null --max-time 10 'https://example.com/target-page' | grep -iE '^(HTTP/|location:|x-robots-tag:|link:|cf-ray:|server:)'
 curl -sSL -D - -o /dev/null -A 'Mozilla/5.0' --max-time 10 'https://example.com/target-page' | grep -iE '^(HTTP/|location:|cf-ray:|server:)'
 
-# 2. Check robots.txt stanzas completely for all 4 OpenAI crawlers (plus wildcard * fallback)
-curl -sL --max-time 10 'https://example.com/robots.txt' | awk 'BEGIN{IGNORECASE=1} /^User-agent:/{show=($0 ~ /OAI-SearchBot|ChatGPT-User|GPTBot|OAI-AdsBot|\*/)} show{print} /^$/{show=0}'
+# 2. Check robots.txt stanzas completely for all 4 OpenAI crawlers + Bingbot (plus wildcard * fallback)
+curl -sL --max-time 10 'https://example.com/robots.txt' | awk 'BEGIN{IGNORECASE=1} /^User-agent:/{show=($0 ~ /OAI-SearchBot|ChatGPT-User|GPTBot|OAI-AdsBot|Bingbot|\*/)} show{print} /^$/{show=0}'
+
+# 2a. Verify Bing IndexNow key host file (ensure submitted URLs strip all UTM/share params; median 6.81d ChatGPT pickup)
+# curl -sSL -D - --max-time 10 'https://example.com/<indexnow-key>.txt' | head -n 15
 
 # 2b. Verify official published OpenAI crawler IP endpoints for CDN/WAF allowlisting
 curl -sL --max-time 10 'https://openai.com/searchbot.json' | head -c 300

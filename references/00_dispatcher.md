@@ -47,3 +47,9 @@ Read only the modules required for the active mode, always finishing with `refer
 | `kirby-technical-aeo` | Schema risk de-escalation (`AggregateRating` cleanup), Docker/GitHub entity triangulation, `llms.txt` reality | `../../kirby-technical-aeo/SKILL.md` |
 | `kirby-seo-telemetry` | Ongoing citation tracking, fan-out monitoring, and the Mandatory 90-Day Review Gate (Module 15 §15.2) | `../../kirby-seo-telemetry/SKILL.md` |
 | `kirby-text-first-cro` | Above-the-fold conversion copy and CRO wireframe redesign | `../../kirby-text-first-cro/SKILL.md` |
+
+### Ground-Truth KB Pointers (`agent-kb`)
+For latest empirical benchmarks and edge-case playbooks, query `agent-kb`:
+- `kb_get("seo.ai_search.qfo_bofu_and_rollback")` — Appended-brand QFO mechanics, authority-tiered `<1yr` BOFU architecture, safe pre-linking, and `72h` rollback gates.
+- `kb_get("seo.core_updates.dec2026_entity_and_topical_map")` — Dec 2026 multi-attribute exclusion, Companies House live vetting, claim-mismatch fixes, and stochastic trust fan-out audits.
+- `kb_get("seo.ai_search.multiformat_geo")` — Multi-format citation benchmarks (`Bingbot` + param-stripped IndexNow `median 6.81d` ChatGPT pickup) and DeepSeek Search API authority/rerank checks.

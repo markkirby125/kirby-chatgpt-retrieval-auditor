@@ -45,6 +45,7 @@ Never recommend bumping `Updated`, `dateModified`, or `<lastmod>` without genuin
   4. Grounded proof or pricing/scope anchor (numbers, tiers, SLAs, or verified constraints)
 - **What to Check**: Measure word count strictly on `<main>` or `<article>` body copy. Exclude global navigation, header chrome, breadcrumbs, cookie banners, and sidebars.
 - **Comparison / Alternatives Pages**: A structured native HTML comparison table MUST sit immediately near the top (within or right below the opening capsule), never buried after 500+ words of throat-clearing narrative. On `[Competitor] Alternatives` hubs (unbranded entry), verify an explicit internal link sequence into `[Brand] vs [Competitor]` 1v1 spokes (branded evaluation, `OUEELIis-do`).
+- **Authority-Tiered `<1yr` BOFU & Appended-Brand QFOs (`kb_get("seo.ai_search.qfo_bofu_and_rollback")`)**: ChatGPT appends dominant brand names to web search queries (not `site:` locks), so 3P/comparison pages still surface unmentioned brands. For `<1yr` / low-authority domains, use a clean category slug (`/best-x-software`), place the top-3 rivals in `<title>` and `<h1>`, lead with an above-the-fold feature/price/compatibility matrix covering `6–10` rivals first (critique architecture/philosophy; never fabricate hands-on tests). Focused QFO pages ranking at positions `11–15` regularly earn AI inclusion and carry users to BOFU, outperforming monolithic skyscrapers.
 
 - **Ratings**:
   - `PASS`: Core entity, offering, differentiator, and pricing/proof appear in the first `200 words` of `<main>` (plus immediate comparison table on comparison pages).
@@ -97,13 +98,18 @@ Check `robots.txt` stanzas and CDN/WAF rules separately for OpenAI's documented 
 3. `GPTBot`: Model training crawler. Site owners may `Disallow: /` for `GPTBot` without losing ChatGPT Search citations, provided `OAI-SearchBot` remains allowed (and note that if both are allowed, OpenAI may reuse results from one crawl).
 4. `OAI-AdsBot`: Ads quality verification crawler (note in `robots.txt` audits if ads landing pages are audited).
 
+### Bingbot Allow & Param-Stripped Bing IndexNow (`kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.ai_search.qfo_bofu_and_rollback")`)
+- Dec 2026 ground-truth benchmarks list **`OAI-SearchBot` + `GPTBot` + `Bingbot` + Bing IndexNow** as the primary ChatGPT Search retrieval levers (whereas `llms.txt` is hygiene-only).
+- Confirm `Bingbot` is explicitly allowed in `robots.txt` and WAF/CDN rules alongside OpenAI bots.
+- Verify **param-stripped Bing IndexNow** submissions (strip UTM/share/tracking parameters before pinging IndexNow and syncing `sitemap.xml` `<lastmod>`) — observed `median 6.81d` ChatGPT pickup after clean IndexNow submission (directional).
+
 ### Recommended Live-Readability Check (IP-Allowlist Verification)
 Remember that `curl -A "OAI-SearchBot"` only tests User-Agent string rules on your server; it does **not** verify OpenAI's official IP-range allowlisting (`openai.com/searchbot.json`, `openai.com/chatgpt-user.json`, `openai.com/gptbot.json`, `openai.com/adsbot.json`) at Cloudflare/CDN/WAF layers. Recommend the user run a live-readability test (public URLs only; never paste staging, preview, draft, or auth-token URLs into ChatGPT: paste target URL directly into ChatGPT and ask it to quote/summarize the pricing or comparison table) to confirm no silent WAF/IP block exists.
 
 - **Ratings**:
-  - `PASS`: Clean self-referencing canonical, `HTTP 200` on raw GET check, SSR HTML complete, zero `noindex`/`nosnippet`/`max-snippet:0`, `OAI-SearchBot` allowed in `robots.txt`, and no WAF challenge observed (live ChatGPT read recommended to verify CDN IP allowlisting).
-  - `NEEDS_WORK`: Minor parameter/canonical hygiene gap, `ChatGPT-User` disallowed in `robots.txt` (non-blocking for Search citations, document nuance), or `sitemap.xml` canonical mismatch without blocking crawl.
-  - `AT_RISK`: `OAI-SearchBot` blocked in `robots.txt`, `OAI-SearchBot` or `ChatGPT-User` blocked at WAF/CDN (`403`/`5xx`/Turnstile challenge), `noindex`/`nosnippet`/`max-snippet:0`, canonical mismatch to another URL, or core content missing from raw SSR HTML.
+  - `PASS`: Clean self-referencing canonical, `HTTP 200` on raw GET check, SSR HTML complete, zero `noindex`/`nosnippet`/`max-snippet:0`, `OAI-SearchBot` and `Bingbot` allowed in `robots.txt`, param-stripped Bing IndexNow verified (or noted for live setup), and no WAF challenge observed (live ChatGPT read recommended to verify CDN IP allowlisting).
+  - `NEEDS_WORK`: Minor parameter/canonical hygiene gap, `ChatGPT-User` disallowed in `robots.txt` (non-blocking for Search citations, document nuance), missing/dirty-param Bing IndexNow ping, or `sitemap.xml` canonical mismatch without blocking crawl.
+  - `AT_RISK`: `OAI-SearchBot` or `Bingbot` blocked in `robots.txt`, `OAI-SearchBot`/`ChatGPT-User`/`Bingbot` blocked at WAF/CDN (`403`/`5xx`/Turnstile challenge), `noindex`/`nosnippet`/`max-snippet:0`, canonical mismatch to another URL, or core content missing from raw SSR HTML.
   - `UNVERIFIED`: Offline draft or live `robots.txt`/headers/WAF unreachable.
 
 ---
@@ -121,6 +127,13 @@ Confirm indexable, plain-HTML visibility (never gated behind login walls or imag
 Aligning with `kirby-technical-aeo` (`references/00_dispatcher.md:101`) and `kirby-aiseo-skill` §2.50:
 - **NEVER recommend adding `AggregateRating` or `Review` JSON-LD** for competitor entities, scraped third-party platform ratings, or self-serving comparison/service pages (conflicts with Google structured-data spam/self-serving review policies).
 - Legitimate first-party `Product`/`SoftwareApplication` review markup must obey Google's self-serving review rules; for audit remediation, default conservatively to rendering third-party review counts, consensus summaries, and citations as **visible plain HTML text or `<table>` rows** with outbound verification links.
+
+### Registry Reconciliation & Stochastic Trust Fan-Out (`kb_get("seo.core_updates.dec2026_entity_and_topical_map")`)
+Under Dec 2026 live vetting, ChatGPT bypasses thin listicles to cross-check public registries, directors, filing history, Trustpilot, and scam checkers (~30 sources) — failing a single attribute causes exclusion, not soft demotion:
+1. **Companies House / Registry Parity**: Reconcile `"years trading"` claims against official incorporation dates (for sole-trader-to-Ltd histories, state `"trading since Y, Ltd since Y"`, link Companies House, document founder history on `/about`, and mirror `foundingDate`/`founder`/`sameAs` in JSON-LD).
+2. **Warranty-to-Age Cap**: Any warranty or guarantee MUST be `<=` company trading age, OR explicitly backed by a named, linked **insurance-backed guarantee** provider on the service page.
+3. **Operational-Failure Review Disqualifier**: Positioning critiques (e.g., `"expensive"`) are tolerable, whereas **`>= 3x` recurring operational-failure reviews** (no-shows, unresolved defects, hidden-fee complaints) act as a universal exclusion disqualifier.
+4. **Stochastic Trust Fan-Out Audit**: Run `3–5×` clean prompts (`"is [brand] legit"`, `"is [brand] trustworthy"`, `"[brand] reviews complaints"`), inspect the cited fan-out sources, and reconcile any dissolved-entity records, date conflicts, or address mismatches.
 
 ### Anti-Reddit-Only Reliance Rule
 Reddit threads and community mentions help build brand awareness, but never treat Reddit mentions as a substitute for clean, verifiable first-party trust surfaces (`/pricing`, `/about`, `/facts`, `/trust`) and structured owned pages.
