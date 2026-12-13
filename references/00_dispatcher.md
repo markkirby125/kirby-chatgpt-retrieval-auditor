@@ -53,3 +53,4 @@ For latest empirical benchmarks and edge-case playbooks, query `agent-kb`:
 - `kb_get("seo.ai_search.qfo_bofu_and_rollback")` — Appended-brand QFO mechanics, authority-tiered `<1yr` BOFU architecture, safe pre-linking, and `72h` rollback gates.
 - `kb_get("seo.core_updates.dec2026_entity_and_topical_map")` — Dec 2026 multi-attribute exclusion, Companies House live vetting, claim-mismatch fixes, and stochastic trust fan-out audits.
 - `kb_get("seo.ai_search.multiformat_geo")` — Multi-format citation benchmarks (`Bingbot` + param-stripped IndexNow `median 6.81d` ChatGPT pickup) and DeepSeek Search API authority/rerank checks.
+- `kb_get("seo.ai_search.anti_bias_and_multibrand")` — Anti-bias `-brand` exclusion fan-outs, `10–30` clean city-qualified multi-run verification, Trust-First/Copy-Zero arbitrage, and SAFE zero-link multi-brand guardrails.
