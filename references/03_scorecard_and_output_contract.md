@@ -15,7 +15,7 @@ Document what was actually inspected before presenting scores:
   - Live ChatGPT readability test: `[Confirmed | Blocked | UNVERIFIED - user action needed]`
   - Canonical tag & UTM/variant hygiene: `[Observed href | UNVERIFIED]`
   - SSR raw-HTML presence of capsule & tables: `[Confirmed | Missing | UNVERIFIED]`
-  - Date-Triad (`Visible` / `dateModified` / `<lastmod>`): `[Exact dates | UNVERIFIED]`
+  - Date-Triad + HTTP `Last-Modified` (`Visible` / `dateModified` / `<lastmod>` / `Last-Modified` + IndexNow): `[Exact dates & ping status | UNVERIFIED]`
 
 ---
 
@@ -24,7 +24,7 @@ Render the summary scorecard as a clean Markdown table:
 
 | Lever | Rating | Observed Evidence | Priority Action |
 | :--- | :--- | :--- | :--- |
-| **1. Freshness & Date-Triad** | `PASS` / `NEEDS_WORK` / `AT_RISK` / `UNVERIFIED` | Exact dates across visible text, JSON-LD, sitemap | Specific substantive refresh + Date-Triad sync |
+| **1. Freshness & Date-Triad** | `PASS` / `NEEDS_WORK` / `AT_RISK` / `UNVERIFIED` | Exact dates across visible text, JSON-LD, sitemap, HTTP `Last-Modified` (+ IndexNow status) | Specific substantive refresh + freshness stack sync |
 | **2. Top-200-Word `<main>` Capsule** | `PASS` / `NEEDS_WORK` / `AT_RISK` / `UNVERIFIED` | Exact word index where entity, offer, proof/pricing appear | Exact BLUF capsule rewrite / top table move |
 | **3. Standalone Chunks & HTML Tables** | `PASS` / `NEEDS_WORK` / `AT_RISK` / `UNVERIFIED` | Section word counts, orphan pronouns, `<table>` vs image/`<div>` | Exact chunk splits + semantic `<table>` replacement |
 | **4. Canonical, SSR & OpenAI Access** | `PASS` / `NEEDS_WORK` / `AT_RISK` / `UNVERIFIED` | Canonical href, HTTP/meta directives, SSR HTML, 4-bot status | Exact `robots.txt`, WAF, SSR, or canonical fix |

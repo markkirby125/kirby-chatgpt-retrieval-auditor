@@ -8,30 +8,32 @@ Evaluate every target URL or draft against all 5 levers below. Assign one determ
 
 ---
 
-## Lever 1: Freshness, Recency & Date-Triad Alignment
+## Lever 1: Freshness, Recency & Date-Triad + HTTP `Last-Modified` Stack
 
 ### What to Check
-Inspect all three timestamp surfaces and confirm they agree:
+Inspect all four timestamp surfaces (plus active ChatGPT Search notification) and confirm they agree (`kb_get("seo.core_updates.jan2027_freshness_and_diagnostics")`):
 1. **Visible page timestamp**: `"Updated [Month Day, Year]"` or `"Last reviewed [Month Day, Year]"` near the top of `<main>` / `<article>`.
 2. **Structured data timestamp**: `dateModified` (and `datePublished`) in `Article` or `WebPage` JSON-LD.
 3. **XML Sitemap timestamp**: `<lastmod>` entry in `sitemap.xml` for the exact canonical URL.
+4. **HTTP `Last-Modified` response header**: Accurate server/CDN `Last-Modified` header matching the substantive update date (when live HTTP headers are accessible; otherwise mark `UNVERIFIED`).
+5. **Bing IndexNow ping**: Confirm updated commercial/freshness-sensitive URLs are pushed via param-stripped **Bing IndexNow** for ChatGPT Search pickup (see Lever 4).
 
 ### Page-Class Recency Thresholds (Recency-Sensitive vs Evergreen)
-Do not apply a blanket 30-day rule to every page:
+Do not apply a blanket 30-day rule to every page. **Unobservable-surface rule:** if live HTTP `Last-Modified` headers or Bing IndexNow submission status cannot be observed (e.g., offline draft or no Bing Webmaster Tools access), record those surfaces as `UNVERIFIED` in the Evidence Log and assign Lever 1 strictly from the observable surfaces (`Visible`, JSON-LD `dateModified`, `sitemap.xml` `<lastmod>`) — never downgrade to `NEEDS_WORK` solely for unobservable checks, and never mark an unobservable surface as verified `PASS` (rate Lever 1 `UNVERIFIED` when no timestamp surface is observable).
 - **Recency-Sensitive Commercial, Pricing, Comparison & News Pages**:
   - Target `< 33 days` since last substantive update (matching `kirby-aiseo-skill` Module 2 §2.50 pricing verification threshold).
-  - `PASS`: Date-triad aligned and `< 33 days` old with verifiable current pricing/specs/facts.
-  - `NEEDS_WORK`: Target is `33-60 days` old on fast-moving offers/comparisons, OR visible date and JSON-LD `dateModified` agree (`< 33 days`) while `sitemap.xml` `<lastmod>` is missing or lagging.
+  - `PASS`: All observable freshness surfaces aligned (`Visible` + JSON-LD `dateModified` + `<lastmod>`, plus HTTP `Last-Modified` and Bing IndexNow when observable) and `< 33 days` old with verifiable current pricing/specs/facts.
+  - `NEEDS_WORK`: Target is `33-60 days` old on fast-moving offers/comparisons, OR visible date and JSON-LD `dateModified` agree (`< 33 days`) while an **observed** `sitemap.xml` `<lastmod>`, HTTP `Last-Modified` header, or Bing IndexNow workflow is confirmed missing/lagging.
   - `AT_RISK`: `> 60 days` stale on pricing/comparison pages OR direct contradiction between visible date and JSON-LD `dateModified`.
 - **Evergreen Educational, How-To Guides, & Entity/Trust Hubs**:
   - Practitioner benchmark observations (directional, unverified) suggest established pages in the `30-89 day` window often outperform brand-new `< 30d` churned pages on evergreen queries.
   - Target substantive `60-90 day` review cycles; only update dates when adding genuine new substance.
-  - `PASS`: Date-triad aligned, `<= 90 days` since substantive review, accurate facts.
-  - `NEEDS_WORK`: Date-triad mismatch or `91-180 days` without substantive review, OR `sitemap.xml` `<lastmod>` missing/lagging while visible date and JSON-LD agree.
+  - `PASS`: All observable freshness surfaces aligned, `<= 90 days` since substantive review, accurate facts.
+  - `NEEDS_WORK`: Timestamp mismatch or `91-180 days` without substantive review, OR an **observed** `sitemap.xml` `<lastmod>` / HTTP `Last-Modified` header is confirmed missing/lagging while visible date and JSON-LD agree.
   - `AT_RISK`: `> 180 days` without substantive review, OR outdated claims/fake date-bumping at any age, OR direct contradiction between visible date and JSON-LD `dateModified`.
 
 ### Anti-Fake-Freshness Rule
-Never recommend bumping `Updated`, `dateModified`, or `<lastmod>` without genuine material changes (current pricing, new buyer FAQs, updated specs/benchmarks, or fresh third-party proof). Empty date churn wastes trust signals and risks quality penalties.
+Never recommend bumping `Updated`, `dateModified`, `Last-Modified`, or `<lastmod>` without genuine material changes (current pricing, new buyer FAQs, updated specs/benchmarks, or fresh third-party proof). Empty date churn wastes trust signals and risks quality penalties.
 
 ---
 
@@ -46,7 +48,7 @@ Never recommend bumping `Updated`, `dateModified`, or `<lastmod>` without genuin
 - **What to Check**: Measure word count strictly on `<main>` or `<article>` body copy. Exclude global navigation, header chrome, breadcrumbs, cookie banners, and sidebars.
 - **Comparison / Alternatives Pages**: A structured native HTML comparison table MUST sit immediately near the top (within or right below the opening capsule), never buried after 500+ words of throat-clearing narrative. On `[Competitor] Alternatives` hubs (unbranded entry), verify an explicit internal link sequence into `[Brand] vs [Competitor]` 1v1 spokes (branded evaluation, `OUEELIis-do`).
 - **Authority-Tiered `<1yr` BOFU & Appended-Brand QFOs (`kb_get("seo.ai_search.qfo_bofu_and_rollback")`)**: ChatGPT appends dominant brand names to web search queries (not `site:` locks), so 3P/comparison pages still surface unmentioned brands. For `<1yr` / low-authority domains, use a clean category slug (`/best-x-software`), place the top-3 rivals in `<title>` and `<h1>`, lead with an above-the-fold feature/price/compatibility matrix covering `6–10` rivals first (critique architecture/philosophy; never fabricate hands-on tests). Focused QFO pages ranking at positions `11–15` regularly earn AI inclusion and carry users to BOFU, outperforming monolithic skyscrapers.
-- **Anti-Bias (`-brand`) Exclusion Traces & Multi-Run Verification (`kb_get("seo.ai_search.anti_bias_and_multibrand")`)**: On superlative or trust prompts (*"best [service] in [town]"*, *"fully insured [service]"*), ChatGPT Search runs negative-operator exclusion queries (`[service] [town] -brand`) to filter out self-promotional sites. Self-only *"best in town"* or unverified *"insured"* claims get quoted back to buyers as skepticism warnings or cause silent trust disqualification. Flag and strip uncorroborated superlatives, require clean natural **SVO plain-text fact blocks** (never meta-labels like *"written for AI assistants"*) verified in static/SSR HTML (`OAI-SearchBot`) + pinged via **Bing IndexNow**, and verify citation wins/losses across **`10–30` clean city-qualified runs** (never single-run or IP-skewed *"near me"* checks).
+- **Anti-Bias (`-brand`) Exclusion Traces & Multi-Run Verification (`kb_get("seo.ai_search.anti_bias_and_multibrand")`, `kb_get("seo.core_updates.jan2027_freshness_and_diagnostics")`)**: On superlative or trust prompts (*"best [service] in [town]"*, *"fully insured [service]"*), ChatGPT Search runs negative-operator exclusion queries (`[service] [town] -brand`) to filter out self-promotional sites. Self-only *"best in town"* or unverified *"insured"* claims get quoted back to buyers as skepticism warnings or cause silent trust disqualification. Flag and strip uncorroborated superlatives, require clean natural **SVO / Subject-Verb-Modifier (SVM)** plain-text fact blocks in static HTML `<div>` / `<section>` containers (never meta-labels like *"written for AI assistants"*) verified in raw SSR HTML (`OAI-SearchBot`) + pinged via **Bing IndexNow**, and verify citation wins/losses across **`10–30` clean city-qualified runs** (never single-run or IP-skewed *"near me"* checks).
 
 - **Ratings**:
   - `PASS`: Core entity, offering, differentiator, and pricing/proof appear in the first `200 words` of `<main>` (plus immediate comparison table on comparison pages).
@@ -66,8 +68,9 @@ Reconcile excerpt-window limits with readable section sizing and `kirby-aiseo-sk
 - Flag and replace ambiguous pronouns or orphan openers at the start of sections (`"It"`, `"This option"`, `"They"`, `"The platform"`, `"Here is how"`).
 - Every chunk must stand alone if read without seeing the page title or parent section.
 
-### Native Semantic HTML Table Rule
+### Native Semantic HTML Table & Static DOM Rule
 - Verify all comparison matrices, pricing tiers, spec sheets, and feature tables use real native HTML: `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`, and ensure any comparison graphics are also rendered in highlightable DOM HTML rather than text-locked PNGs (`OUEELIis-do`).
+- Render core extractable prose inside static HTML `<div>` / semantic section containers using concise **Subject-Verb-Modifier (SVM)** phrasing so non-JS AI crawlers parse entity-attribute claims directly without hydration (`kb_get("seo.core_updates.jan2027_freshness_and_diagnostics")`).
 - Never use PNG/JPG screenshots of tables or client-side JS-hydrated `<div>` grid soup that disappears in raw HTML.
 
 - **Ratings**:
