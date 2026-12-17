@@ -32,8 +32,8 @@ Do not apply a blanket 30-day rule to every page. **Unobservable-surface rule:**
   - `NEEDS_WORK`: Timestamp mismatch or `91-180 days` without substantive review, OR an **observed** `sitemap.xml` `<lastmod>` / HTTP `Last-Modified` header is confirmed missing/lagging while visible date and JSON-LD agree.
   - `AT_RISK`: `> 180 days` without substantive review, OR outdated claims/fake date-bumping at any age, OR direct contradiction between visible date and JSON-LD `dateModified`.
 
-### Anti-Fake-Freshness Rule
-Never recommend bumping `Updated`, `dateModified`, `Last-Modified`, or `<lastmod>` without genuine material changes (current pricing, new buyer FAQs, updated specs/benchmarks, or fresh third-party proof). Empty date churn wastes trust signals and risks quality penalties.
+### Anti-Fake-Freshness & CI/CD No-Bulk-Bump Rule
+Never recommend bumping `Updated`, `dateModified`, `Last-Modified`, or `<lastmod>` without genuine material factual changes (current pricing, UK/statutory regulations, UI screenshots, team rosters, substantively new factual buyer FAQs, or newly earned third-party proof — never cosmetic copy tweaks). Configure build/deploy scripts and coding agents so routine CSS, template, or CI/CD deploys never bulk-bump `sitemap.xml` `<lastmod>`, `dateModified`, or `Last-Modified` across untouched URLs — bulk date churn mimics fake freshness and wastes trust signals (`kb_get("seo.core_updates.jan2027_freshness_and_diagnostics")`).
 
 ---
 
