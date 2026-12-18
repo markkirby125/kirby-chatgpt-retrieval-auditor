@@ -55,3 +55,4 @@ For latest empirical benchmarks and edge-case playbooks, query `agent-kb`:
 - `kb_get("seo.ai_search.multiformat_geo")` — Multi-format citation benchmarks (`Bingbot` + param-stripped IndexNow `median 6.81d` ChatGPT pickup) and DeepSeek Search API authority/rerank checks.
 - `kb_get("seo.ai_search.anti_bias_and_multibrand")` — Anti-bias `-brand` exclusion fan-outs, `10–30` clean city-qualified multi-run verification, Trust-First/Copy-Zero arbitrage, and SAFE zero-link multi-brand guardrails.
 - `kb_get("seo.ai_search.offpage_topical_map")` — Two-layer off-page topical map, negative-sentiment citation risk, and manual ChatGPT fan-out verification.
+- `kb_get("seo.ai_search.about_and_faq_architecture")` — 3-Page Operational Trust Split (`/about` vs `/faq` vs `/brand-facts` SSOT), 6-block `About [Brand]` rebuild, `[Brand]+awards` fan-out backfire, Two-Tier plain-HTML BLUF FAQs, numerical tie-breaker 5-domain parity, and May 2026 `FAQPage` retirement.

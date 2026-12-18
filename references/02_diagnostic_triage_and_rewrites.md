@@ -7,7 +7,7 @@ When auditing a site or page cluster rather than a single URL, classify pages in
 | :--- | :--- | :--- | :--- |
 | **Tier 1: Revenue & Money Pages** | Core service pages, `/pricing`, product landing pages | Lever 4 (SSR/Access) -> Lever 2 (Top-200w Capsule) -> Lever 5 (Pricing/Proof) -> Lever 1 (`< 33d` Date-Triad) | Week 1 |
 | **Tier 2: Comparison & Alternatives** | `[Brand] vs [Competitor]`, `Best [Category] Tools`, `[Competitor] Alternatives` | Lever 2 (Immediate HTML Comparison Table) -> Lever 3 (Standalone `60-90w` Cores) -> Lever 5 (Plain-HTML Review Consensus, zero `AggregateRating` JSON-LD) | Week 2 |
-| **Tier 3: Entity & Verification Hubs** | `/about`, `/facts`, `/trust`, `/security`, `/contact` | Lever 5 (Credentials/Contact/Proof) -> Lever 4 (Canonical/SSR) -> Lever 3 (Standalone Fact Rows) | Week 3 |
+| **Tier 3: Entity & Verification Hubs** | Root `/about` (`About [Exact Brand]`), `/faq` (master Brand FAQ), `/brand-facts` / `/facts` (SSOT), `/trust`, `/security`, `/contact` | Lever 5 (3-Page Trust Split + 6-Block `/about` Credentials/Linked Awards/Proof) -> Lever 4 (Canonical/SSR/IndexNow) -> Lever 3 (Plain-HTML Brand-Named BLUF Fact Rows) | Week 3 |
 | **Tier 4: Evergreen Guides** | Educational pillar posts, glossaries, implementation how-tos | Lever 3 (Chunk Budgets + Ambiguity Cleanup) -> Lever 1 (`60-90d` Substantive Review Cycle) | Week 4 |
 
 For full `/trust` and `/facts` SSOT page generation or 1-Hour SEO updates, hand off to `../../kirby-aiseo-skill/SKILL.md`. For full-site GSC/GA4/DataForSEO fan-out audits, hand off to `../../kirby-grounded-seo-auditor/SKILL.md`.
@@ -142,6 +142,15 @@ Safe JSON-LD (no `AggregateRating`):
 }
 </script>
 ```
+
+### Template 5: 6-Block AI-Verifiable `/about` Rebuild (Lever 5 — `kb_get("seo.ai_search.about_and_faq_architecture")`)
+Keep URL at root `/about`, set `<title>` and `<h1>` to **`About [Exact Brand Name]`** (never bare *"About Us"*), delete vague fluff (*"passionate"*, *"friendly"*, unlinked *"award-winning"*), and verify every claim against at least one independent third-party profile (`"[Brand]" + [fact]`):
+- **Founding Year:** *Operating since [YYYY]*
+- **Team Credentials:** *[N] [role] averaging [X] years' experience each* (or named solo practitioner + verified credentials)
+- **Insurance & Compliance (Plain HTML, never image badge/PDF):** *[Policy type] insurance up to [£/$ limit]; [Statutory/Regulatory ID]*
+- **Job-Level Proof:** Specific customer reviews and completed mini-case studies naming the exact job and measurable outcome
+- **Linked External Awards/Accreditations:** Exact award/registry name and years won, **hyperlinked directly to the awarding body/registry page**
+- **Founder Origin:** Two concise sentences explaining the real-world problem that led the founder to start the business
 
 Corresponding `sitemap.xml` entry:
 ```xml
